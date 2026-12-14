@@ -1,6 +1,28 @@
 <?php
 declare(strict_types=1);
 
+// Origens autorizadas do GitHub Pages
+$origensPermitidas = [
+    'https://vd886032-cloud.github.io',
+    'https://goes0107.github.io',
+    'https://arthurs123.github.io'
+];
+
+$origem = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if (in_array($origem, $origensPermitidas, true)) {
+    header("Access-Control-Allow-Origin: $origem");
+    header('Vary: Origin');
+}
+
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 // Conexão com MySQL usando PDO.
 // XAMPP: utiliza as constantes locais.
 // EthioDeploy: utiliza a variável DATABASE_URL.
